@@ -6,6 +6,25 @@
     r.addEventListener('input', function () { c.style.setProperty('--pos', r.value + '%'); });
   });
 
+  // Botões para escolher o par de mapas do comparador
+  document.querySelectorAll('.comparar-pares').forEach(function (grupo) {
+    var c = grupo.parentNode.querySelector('.comparar');
+    var topo = c.querySelector('.comparar-topo');
+    var base = c.querySelector('img:not(.comparar-topo)');
+    var botoes = grupo.querySelectorAll('button');
+    botoes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        topo.src = b.dataset.esq;
+        base.src = b.dataset.dir;
+        base.alt = 'Comparação entre os mapas ' + b.dataset.esqNome + ' e ' + b.dataset.dirNome + '.';
+        c.querySelector('.comparar-rotulo.esq').textContent = b.dataset.esqNome;
+        c.querySelector('.comparar-rotulo.dir').textContent = b.dataset.dirNome;
+        c.querySelector('input').setAttribute('aria-label', 'Arraste para comparar ' + b.dataset.esqNome + ' com ' + b.dataset.dirNome);
+        botoes.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+    });
+  });
+
   // Janela de ampliação
   var fundo = document.createElement('div');
   fundo.className = 'ampliar-fundo';

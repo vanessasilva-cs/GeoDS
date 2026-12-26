@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classificação e normalização em quatro mapas do Paraná · Vanessa Silva</title>
+  <meta name="description" content="A mesma taxa de internações por doenças do aparelho circulatório no Paraná em três métodos de classificação, e um quarto mapa com o número total de internações.">
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../css/estilo.css?v=2026-12-26">
+</head>
+<body>
+
+<header class="topo">
+  <div class="largura">
+    <a href="https://vanessasilva-cs.github.io/portfolio/"><img src="../images/assinatura.png" alt="V. Silva"></a>
+    <nav>
+      <a href="../index.html">GeoDS</a>
+      <a href="https://vanessasilva-cs.github.io/portfolio/">Portfólio</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="publicacao">
+    <div class="largura texto">
+      <a class="voltar" href="../index.html#modulo-01">&larr; GeoDS · Módulo 01</a>
+
+      <h1>Classificação e normalização em quatro mapas do Paraná</h1>
+      <p class="meta">Módulo 01 · Cartografia · Publicação 03 · dezembro de 2026</p>
+
+      <p>Aqui continuei com os mesmos dados das publicações <a href="hierarquia-visual.html">01</a> e <a href="variaveis-visuais.html">02</a>, as internações por doenças do aparelho circulatório no Paraná, em 2025, a fim de comparar como as quebras entre as classes podem alterar a forma como o mapa é interpretado. Para isso, mapeei a taxa de internações com três métodos de classificação e fiz um quarto mapa com o número total de internações.</p>
+      <p>Os mesmos dados podem gerar mapas bem diferentes, dependendo de onde se corta uma classe e começa outra. Quem toma uma decisão olhando só um deles pode direcionar recursos para um município que talvez não esteja em risco e deixar em segundo plano um que realmente precisa.</p>
+      <p>A escolha de onde cortar as classes é de quem faz o mapa e depende do que essa pessoa quer mostrar, então ela pode ser usada em benefício próprio, de propósito ou não. Mesmo assim, um mapa que mostra algo “distorcido” não é, necessariamente, um mapa mentiroso, pois os dados podem estar certos e a diferença estar só na forma de separar as classes.</p>
+
+      <table>
+        <tr><th>Dados</th><td>Internações por doenças do aparelho circulatório (CID-10, cap. IX), DATASUS/SIH, 2025; população residente, 2025; malha municipal do IBGE, 2025; pontos de referência dos polos das regiões geográficas imediatas, Paraná Interativo</td></tr>
+        <tr><th>Método</th><td>Taxa por 10 mil habitantes classificada por intervalo igual, quantil e quebras naturais (Jenks); número de internações classificado por quantil; 5 classes nos quatro mapas</td></tr>
+        <tr><th>Ferramentas</th><td>QGIS</td></tr>
+        <tr><th>Projeção</th><td>SIRGAS 2000 / UTM 22S (EPSG:31982)</td></tr>
+      </table>
+
+      <h2>Distribuição das taxas</h2>
+      <p>Antes de separar as taxas em classes, olhei como elas estão distribuídas entre os 399 municípios. Para isso usei o histograma, que mostra quantos municípios têm uma taxa em cada faixa de valor. Mark Monmonier, no livro <em>How to Lie with Maps</em>, sugere algo parecido, que é colocar os valores numa linha, pois assim fica mais fácil ver onde eles se juntam e onde há saltos.</p>
+      <p>A maior parte dos municípios, 239 deles, tem uma taxa entre 90 e 162 internações por 10 mil habitantes, e é ali que está o pico do histograma. Acima disso os municípios vão ficando mais raros, até sobrarem dois bem distantes dos outros, Iracema do Oeste, com 348, e Anahy, com 528. Os dois são outliers, ou seja, valores muito fora do padrão, e podem mudar completamente o retrato da realidade que estamos avaliando, dependendo de como cada método lida com eles.</p>
+
+      <h2>Definição das classes</h2>
+      <p>Para representar as taxas no mapa, é preciso separá-las em classes, e cada classe recebe uma cor. As quebras são os valores onde uma classe termina e a outra começa, e são elas que decidem com qual cor cada município vai aparecer.</p>
+      <p>Usei cinco classes e as mesmas cores nos três mapas de taxa, assim a única diferença entre eles é o lugar das quebras. Quem define esse lugar é o método de classificação, e comparei três deles:</p>
+      <ul>
+        <li><strong>Intervalo igual</strong>, que pega o menor e o maior valor e corta essa faixa em partes do mesmo tamanho.</li>
+        <li><strong>Quantil</strong>, que coloca os municípios em ordem e separa a mesma quantidade em cada classe.</li>
+        <li><strong>Quebras naturais (Jenks)</strong>, que procura os saltos nos dados e corta ali, juntando os valores parecidos.</li>
+      </ul>
+      <p>Os valores das quebras foram calculados pelo QGIS, mas a escolha do método e do número de classes foi minha. Usei cinco porque, com muitas classes, as cores ficam parecidas e difíceis de diferenciar no mapa, e com poucas, municípios com taxas bem diferentes ficam juntos. Além disso, com mais classes o intervalo igual poderia ter uma classe vazia. Com sete, por exemplo, uma delas iria de 389 a 458, e não há nenhum município com taxa nessa faixa, pois ela fica entre Iracema do Oeste, com 348, e Anahy, com 528.</p>
+      <p>Já com as cinco classes que usei, nenhuma ficou vazia em nenhum dos três métodos. A tabela mostra as quebras que cada um gerou e, entre parênteses, quantos municípios ficaram em cada classe:</p>
+
+      <div class="tabela-valores">
+        <table>
+          <caption>Internações por 10 mil habitantes em cada classe (número de municípios)</caption>
+          <tr><th>Classe</th><th class="num">Intervalo igual</th><th class="num">Quantil</th><th class="num">Jenks</th></tr>
+          <tr><td>1</td><td class="num">40 a 137 (258)</td><td class="num">40 a 90 (80)</td><td class="num">40 a 99 (108)</td></tr>
+          <tr><td>2</td><td class="num">137 a 235 (123)</td><td class="num">90 a 112 (80)</td><td class="num">99 a 141 (164)</td></tr>
+          <tr><td>3</td><td class="num">235 a 333 (16)</td><td class="num">112 a 132 (79)</td><td class="num">141 a 200 (91)</td></tr>
+          <tr><td>4</td><td class="num">333 a 431 (1)</td><td class="num">132 a 162 (80)</td><td class="num">200 a 348 (35)</td></tr>
+          <tr><td>5</td><td class="num">431 a 528 (1)</td><td class="num">162 a 528 (80)</td><td class="num">348 a 528 (1)</td></tr>
+        </table>
+      </div>
+
+      <p>Só pela tabela já dá para perceber que os mapas vão ficar diferentes, pois a primeira classe tem 258 municípios no intervalo igual e 80 no quantil.</p>
+
+      <figure>
+        <img src="../images/classificacao/histograma.svg" alt="O mesmo histograma das taxas repetido três vezes, com as quebras do intervalo igual, do quantil e do Jenks marcadas em lugares diferentes.">
+        <figcaption>Histograma das taxas com as quebras de cada método. As linhas tracejadas marcam as quebras, e as cores são as mesmas dos mapas.</figcaption>
+      </figure>
+
+      <h2>Intervalo igual</h2>
+      <figure>
+        <img src="../images/classificacao/mapa-01-intervalo-igual.png" alt="Mapa da taxa de internações no Paraná por intervalo igual, com a maior parte dos municípios na cor mais clara.">
+        <figcaption>Mapa 1: taxa de internações por 10 mil habitantes, intervalo igual.</figcaption>
+      </figure>
+      <p>Nesse mapa parece que quase todo o estado está na classe mais baixa, pois o método considera os outliers para fazer a divisão dos intervalos. Anahy e Iracema do Oeste ficam sozinhas nas duas últimas classes, mas, como a área delas é pequena, não são os primeiros elementos que vemos no mapa.</p>
+
+      <h2>Quantil</h2>
+      <figure>
+        <img src="../images/classificacao/mapa-02-quantil.png" alt="Mapa da taxa de internações no Paraná por quantil, com muitos municípios nas cores mais escuras.">
+        <figcaption>Mapa 2: taxa de internações por 10 mil habitantes, quantil.</figcaption>
+      </figure>
+      <p>No quantil, parece que o estado todo está em um nível crítico de internações, pois o método coloca cerca de 80 municípios em cada classe, e por isso 160 deles aparecem nas duas cores mais escuras. Mas isso não quer dizer que todos tenham taxas muito altas. Como a maior parte dos municípios tem taxa entre 90 e 162, esse grupo precisou ser dividido em três classes para manter a mesma quantidade em cada uma, então municípios com taxas parecidas ficam com cores diferentes, e uma taxa de 133 já aparece em uma cor escura. Na última classe acontece o contrário, pois ela vai de 162 a 528, e um município com 163 fica com a mesma cor de Anahy. Ou seja, a cor mais escura só indica que o município está entre os 80 com as maiores taxas do estado, e não que ele esteja, necessariamente, em um nível crítico.</p>
+
+      <h2>Quebras naturais (Jenks)</h2>
+      <figure>
+        <img src="../images/classificacao/mapa-03-jenks.png" alt="Mapa da taxa de internações no Paraná por quebras naturais, com Anahy sozinha na cor mais escura.">
+        <figcaption>Mapa 3: taxa de internações por 10 mil habitantes, quebras naturais (Jenks).</figcaption>
+      </figure>
+      <p>No Jenks, o mapa fica mais equilibrado, pois não parece que quase todo o estado tem taxa baixa, como no intervalo igual, nem que está todo em um nível crítico, como no quantil. Isso acontece porque o método junta os municípios com taxas parecidas, sem precisar manter a mesma quantidade em cada classe. Então só 36 municípios ficam nas duas cores mais escuras, e dá para perceber melhor onde estão as taxas mais altas, como nos arredores de Ivaiporã e de Cornélio Procópio.</p>
+      <p>Mesmo assim, os dois outliers passam impressões bem diferentes. Anahy fica sozinha na cor mais escura, e quem olha pode concluir que ela precisa de algum tipo de apoio, pois estaria em situação de risco, mas o mapa não mostra que ela tem só 2.971 habitantes, e por isso a taxa pode mudar bastante de um ano para o outro. Já Iracema do Oeste não chama atenção, mesmo tendo a segunda maior taxa do estado, com 348. Como esse valor está mais perto da terceira maior taxa, que é a de Capitão Leônidas Marques, com 302, do que da taxa de Anahy, com 528, o método colocou Iracema do Oeste na classe de baixo. Por isso ela fica com a mesma cor de municípios com taxa perto de 200, e o mapa não mostra que ela está bem acima deles.</p>
+
+      <figure>
+        <div class="comparar-pares" role="group" aria-label="Escolha os mapas para comparar">
+          <button type="button" aria-pressed="true" data-esq="../images/classificacao/mapa-01-intervalo-igual.png" data-esq-nome="Intervalo igual" data-dir="../images/classificacao/mapa-02-quantil.png" data-dir-nome="Quantil">Intervalo igual e Quantil</button>
+          <button type="button" aria-pressed="false" data-esq="../images/classificacao/mapa-02-quantil.png" data-esq-nome="Quantil" data-dir="../images/classificacao/mapa-03-jenks.png" data-dir-nome="Jenks">Quantil e Jenks</button>
+          <button type="button" aria-pressed="false" data-esq="../images/classificacao/mapa-01-intervalo-igual.png" data-esq-nome="Intervalo igual" data-dir="../images/classificacao/mapa-03-jenks.png" data-dir-nome="Jenks">Intervalo igual e Jenks</button>
+        </div>
+        <div class="comparar" style="--pos: 60%">
+          <img src="../images/classificacao/mapa-02-quantil.png" alt="Comparação entre os mapas Intervalo igual e Quantil.">
+          <img class="comparar-topo" src="../images/classificacao/mapa-01-intervalo-igual.png" alt="" aria-hidden="true">
+          <span class="comparar-rotulo esq">Intervalo igual</span>
+          <span class="comparar-rotulo dir">Quantil</span>
+          <div class="comparar-linha" aria-hidden="true"></div>
+          <input type="range" min="0" max="100" value="60" aria-label="Arraste para comparar Intervalo igual com Quantil">
+        </div>
+        <figcaption>Escolha dois mapas de taxa e arraste a barra para comparar.</figcaption>
+      </figure>
+
+      <p>Cornélio Procópio, com taxa de 164, mostra bem a diferença entre os três mapas, pois está em uma classe baixa no intervalo igual, na do meio no Jenks e na mais alta no quantil. Por isso, o perigo não vem só de quem manipula de propósito, vem também de quem não sabe que a forma de classificar muda o resultado.</p>
+
+      <h2>Número de internações</h2>
+      <p>No quarto mapa usei o número total de internações, sem dividir pela população, e mantive o quantil para poder comparar com o segundo mapa. Mudei a cor para ficar igual à do mapa de círculos da <a href="variaveis-visuais.html">Publicação 02</a> e não se confundir com as taxas, pois são valores distintos.</p>
+      <figure>
+        <img src="../images/classificacao/mapa-04-contagem.png" alt="Mapa do número de internações no Paraná em tons de verde, com as cores mais escuras na região de Curitiba e nos grandes centros urbanos.">
+        <figcaption>Mapa 4: número de internações em 2025, quantil.</figcaption>
+      </figure>
+      <p>Aqui se destacam grande parte da região metropolitana e os grandes centros urbanos, pois as cidades com o maior número de habitantes possuem o maior número de internações. Ou seja, o mapa mostra principalmente onde mora mais gente, e não onde as pessoas são mais internadas em relação à população.</p>
+
+      <figure>
+        <div class="comparar-pares" role="group" aria-label="Escolha os mapas para comparar">
+          <button type="button" aria-pressed="true" data-esq="../images/classificacao/mapa-04-contagem.png" data-esq-nome="Número de internações" data-dir="../images/variaveis-visuais/mapa-03-quantitativo.png" data-dir-nome="Círculos">Número de internações e Círculos</button>
+          <button type="button" aria-pressed="false" data-esq="../images/classificacao/mapa-04-contagem.png" data-esq-nome="Número de internações" data-dir="../images/classificacao/mapa-02-quantil.png" data-dir-nome="Quantil da taxa">Número de internações e Quantil da taxa</button>
+        </div>
+        <div class="comparar" style="--pos: 60%">
+          <img src="../images/variaveis-visuais/mapa-03-quantitativo.png" alt="Comparação entre os mapas Número de internações e Círculos.">
+          <img class="comparar-topo" src="../images/classificacao/mapa-04-contagem.png" alt="" aria-hidden="true">
+          <span class="comparar-rotulo esq">Número de internações</span>
+          <span class="comparar-rotulo dir">Círculos</span>
+          <div class="comparar-linha" aria-hidden="true"></div>
+          <input type="range" min="0" max="100" value="60" aria-label="Arraste para comparar Número de internações com Círculos">
+        </div>
+        <figcaption>O número de internações comparado com o mapa de círculos da Publicação 02 e com o quantil da taxa. Escolha o par e arraste a barra.</figcaption>
+      </figure>
+
+      <p>Comparando com o mapa de círculos, dá para ver que o quantil junta municípios com números de internações muito diferentes. Cornélio Procópio teve 750 internações e Londrina teve 8.349, cerca de 11 vezes mais, mas as duas ficam com a mesma cor, porque a última classe vai de 294 a 16.580. No mapa de círculos essa diferença aparece logo, pois o círculo de Londrina é bem maior.</p>
+      <p>Já na comparação com o quantil da taxa, o que muda é dividir ou não pela população. Foz do Iguaçu e Arapongas, por exemplo, estão na mesma classe no mapa de internações, com 2.227 e 1.953. Só que Foz do Iguaçu tem mais que o dobro de habitantes, então a taxa dela é de 75 por 10 mil habitantes, na classe mais baixa, enquanto a de Arapongas é de 156, na segunda classe mais alta.</p>
+      <p>Por isso, acredito que os dois mapas precisam ser vistos juntos. Um município com um grande número de habitantes, como Foz do Iguaçu, deve receber mais recursos, pois tem mais internações para atender, mas isso não deveria fazer com que municípios com taxa maior, como Arapongas, fossem negligenciados.</p>
+
+      <h2>Resultados</h2>
+      <p>A taxa de cada município é a mesma nos três mapas, mas cada um poderia levar a uma decisão diferente sobre onde direcionar os recursos. Pelo intervalo igual, daria para concluir que quase nenhum município precisa de atenção, pois 258 dos 399 estão na classe mais baixa. Pelo quantil, a conclusão seria quase a contrária, pois 160 municípios aparecem nas duas cores mais escuras, e fica difícil saber por onde começar. Já no Jenks são 36 nessas duas cores, então o mapa ajuda mais a separar quais municípios olhar primeiro.</p>
+      <p>Por isso, entre os três, eu escolheria o Jenks para representar as taxas, pois as quebras acompanham os saltos dos dados e a cor representa melhor a diferença entre as taxas. Mas eu não usaria ele sozinho, porque a taxa mostra onde as pessoas são mais internadas em relação à população, e não quantas internações cada município precisa atender. Para isso, olharia também o mapa com o número de internações.</p>
+      <p>Quem recebe o mapa pronto nem sempre sabe como as classes foram feitas, então cabe ao analista em SIG escolher o que melhor representa os dados. Para isso, não basta aceitar as quebras que o software calcula, é preciso olhar como os dados estão distribuídos, comparar os métodos e informar, junto com o mapa, qual deles foi usado e o que ele não mostra.</p>
+
+      <h2>Limitações</h2>
+      <p>Dos 80 municípios que estão na classe mais alta do quantil, 76 têm menos de 20 mil habitantes. As taxas de municípios pequenos são sensíveis, pois qualquer internação a mais ou a menos pode exagerar o resultado, para cima ou para baixo.</p>
+      <p>Para entender melhor, pensei em duas cidades fictícias com a mesma taxa, de 100 internações por 10 mil habitantes, e calculei o que acontece com 5 internações a mais ou a menos:</p>
+
+      <div class="tabela-valores">
+        <table>
+          <caption>Efeito de 5 internações em duas cidades fictícias</caption>
+          <tr><th></th><th class="num">Cidade pequena</th><th class="num">Cidade grande</th></tr>
+          <tr><td>População</td><td class="num">1.000</td><td class="num">100.000</td></tr>
+          <tr><td>Internações</td><td class="num">10</td><td class="num">1.000</td></tr>
+          <tr><td>Taxa por 10 mil habitantes</td><td class="num">100</td><td class="num">100</td></tr>
+          <tr><td>Taxa com 5 internações a mais</td><td class="num destaque">150</td><td class="num">100,5</td></tr>
+          <tr><td>Taxa com 5 internações a menos</td><td class="num destaque">50</td><td class="num">99,5</td></tr>
+        </table>
+      </div>
+
+      <p>As mesmas 5 internações mudam muito a taxa da cidade pequena e quase não mudam a da cidade grande, porque na pequena elas são divididas por poucos habitantes. É o que pode acontecer com a classe que mais chama atenção no mapa do quantil, pois ela é formada quase toda por municípios pequenos, e nenhum dos três mapas de taxa avisa isso.</p>
+      <p>Então, antes de tomar uma decisão, deve ser analisado o histórico anual desses municípios, individualmente, para saber se a taxa continua alta ao longo dos anos ou se foi só naquele ano.</p>
+      <p>Se ela continuar alta, ainda falta entender o motivo, pois o mapa mostra onde a taxa é maior, mas não por quê. Um município pode ter mais internações porque tem mais idosos, por exemplo, já que as doenças circulatórias são mais comuns nessa idade. Por isso, eu compararia a taxa também com a idade da população, antes de concluir que o município precisa de mais recursos.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="largura">© 2026 Vanessa Silva</div>
+</footer>
+
+<script src="../js/mapas.js?v=2026-12-24"></script>
+
+</body>
+</html>
