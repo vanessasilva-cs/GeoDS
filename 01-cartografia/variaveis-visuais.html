@@ -28,7 +28,7 @@
       <h1>Variáveis visuais em três mapas do Paraná</h1>
       <p class="meta">Módulo 01 · Cartografia · Publicação 02 · novembro de 2026</p>
 
-      <p>Há diferentes tipos de variáveis e diferentes formas de representá-las. Entender a intenção do mapa a ser elaborado é importante para decidir qual símbolo usar. Um mapa pode mostrar nomes, como as regiões, classes, como o porte dos municípios, ou quantidades, como o número de internações. Cada tipo de dado permite dizer coisas diferentes e pede uma variável visual diferente: cor, claro e escuro, ou tamanho. Para comparar, fiz três mapas, um para cada tipo.</p>
+      <p>Há diferentes tipos de variáveis e diferentes formas de representá-las. Entender a intenção do mapa a ser elaborado é importante para decidir qual símbolo usar. Um mapa pode mostrar nomes, como as regiões, classes, como o porte dos municípios, ou quantidades, como o número de internações. Cada tipo de dado permite dizer coisas diferentes e pede uma variável visual diferente: cor, claro e escuro, ou tamanho. Por isso, fiz três mapas, um para cada tipo, a fim de mostrar como a escolha da variável visual muda o que dá para entender de cada dado.</p>
       <p>Os três usam a mesma base da <a href="hierarquia-visual.html">Publicação 01</a>: os 399 municípios do Paraná, da malha municipal do IBGE de 2025, com a população e as internações do DATASUS, também de 2025. A extensão e a escala são iguais nos três, então o que muda de um mapa para o outro é só o símbolo.</p>
 
       <table>
@@ -49,14 +49,14 @@
       </aside>
 
       <h2>Regiões intermediárias</h2>
-      <p>O primeiro mapa representa as regiões intermediárias do Paraná. Como região intermediária é um nome, e não uma medida, a melhor forma de representá-la é por cor. Não dá para dizer que Cascavel é maior ou vem antes de Londrina, então o símbolo só precisa mostrar que as regiões são diferentes. Por isso usei seis cores diferentes, com intensidade parecida. Se uma região ficasse bem mais escura que as outras, o mapa passaria a sugerir uma ordem entre elas.</p>
+      <p>O primeiro mapa representa as regiões intermediárias do Paraná. Como região intermediária é um nome, e não uma medida, a melhor forma de representá-la é por cor. Não dá para dizer que Cascavel é maior ou vem antes de Londrina, então o símbolo só precisa mostrar que as regiões são diferentes. Por isso usei seis cores diferentes e procurei manter uma intensidade parecida, pois, se uma região ficasse bem mais escura que as outras, o mapa passaria a sugerir uma ordem entre elas.</p>
 
       <figure>
         <img src="../images/variaveis-visuais/mapa-01-qualitativo.png" alt="Mapa do Paraná com as seis regiões intermediárias, cada uma em uma cor diferente.">
         <figcaption>Mapa 1: regiões intermediárias, uma cor para cada região.</figcaption>
       </figure>
 
-      <p>Nenhuma região chama mais atenção que as outras. Observando o mapa, percebo que seis cores parecem chegar perto do limite visual. Elas se aproximam das cores primárias e secundárias, então, com uma categoria a mais, a nova cor ficaria parecida com alguma das que já foram usadas, e a leitura começaria a ficar confusa. Usando versões mais escuras das cores existentes, como um verde, um azul, um vermelho e um roxo mais escuros, daria para chegar a cerca de 10 cores distintas, mas com o risco de sugerir uma ordem. Por isso, esse recurso deve ser usado com cautela.</p>
+      <p>As cores têm intensidade parecida, mas não igual, pois o amarelo de Ponta Grossa ficou mais claro e o marrom de Guarapuava, mais escuro. Mesmo assim, não dá a ideia de que uma região vem antes da outra. Observando o mapa, percebo que seis cores parecem chegar perto do limite visual. Elas se aproximam das cores primárias e secundárias, então, com uma categoria a mais, a nova cor ficaria parecida com alguma das que já foram usadas, e a leitura começaria a ficar confusa. Usando versões mais escuras das cores existentes, como um verde, um azul, um vermelho e um roxo mais escuros, daria para chegar a cerca de 10 cores distintas, mas com o risco de sugerir uma ordem. Por isso, esse recurso deve ser usado com cautela.</p>
 
       <h2>Porte dos municípios</h2>
       <p>Para o segundo mapa, separei a população dos municípios em quatro classes. Mesmo a população sendo um número, ao segmentá-la em classes o valor exato se perde, ficando apenas a posição de cada município. Então, o que era um dado quantitativo passou a ser um dado ordenado.</p>
@@ -67,14 +67,32 @@
         <figcaption>Mapa 2: porte dos municípios em quatro classes, do claro ao escuro.</figcaption>
       </figure>
 
-      <p>Um resultado interessante deste mapa é que dá para perceber que poucos municípios do Paraná têm mais de 50 mil habitantes.</p>
+      <p>Um resultado interessante deste mapa é que dá para perceber que poucos municípios do Paraná têm mais de 50 mil habitantes. São 38 dos 399, enquanto 205, mais da metade, têm até 10 mil. Os oito com mais de 200 mil também não estão todos juntos, pois três ficam em Curitiba e arredores, e os outros são Ponta Grossa, Londrina, Maringá, Cascavel e Foz do Iguaçu.</p>
 
       <h2>Internações</h2>
       <p>O terceiro mapa mostra o número de internações por doenças do aparelho circulatório em cada município, em 2025. Aqui o dado é uma contagem: além de dizer qual município tem mais internações, dá para dizer quantas vezes mais e somar os valores de uma região, caso o valor de cada símbolo estivesse indicado no mapa. Para esse tipo de dado usei o tamanho, com um círculo no centro de cada município e os municípios em cinza-claro, como fundo. A ideia é que, quem olha um círculo com o dobro da área, entenda que ali há o dobro de internações.</p>
-      <p>Para isso, é a área do círculo que precisa ser proporcional ao número de internações. Por isso é preciso atenção ao método de escala escolhido no QGIS, que explico mais adiante. Londrina, por exemplo, tem cerca de metade das internações de Curitiba. Com a área proporcional, o círculo de Londrina tem metade da área do círculo de Curitiba.</p>
-      <p>Portanto, isso depende de como o tamanho do símbolo é configurado no QGIS. O tamanho de cada círculo vem do número de internações do município e é definido em Propriedades da camada → Simbologia → Tamanho, no botão de substituição especificada de dado (campo), pela opção Assistente. É nessa janela que se escolhe o método de escala, ou seja, a regra que transforma o número de internações no tamanho do círculo. Há quatro opções: Raio, Superfície, Exponencial e Compensação de aparência. Fica a dica para quem usa o QGIS em português: a Compensação de aparência é o método Flannery, como aparece na versão em inglês e na literatura de cartografia. Quando percebi, já tinha usado o método Superfície.</p>
-      <p>Na mesma janela, além do método, se define a faixa de valores e a faixa de tamanhos. Usei valores de 0 a 16.580 internações, que é o maior valor dos dados, e tamanhos de 0 a 20 mm. Começar as duas faixas em zero faz com que o tamanho do círculo dependa só da proporção entre os valores: um município com metade das internações de Curitiba fica com um círculo de metade da área. Se a faixa de valores começasse em 10, o menor valor da camada, Santa Inês ficaria com um círculo de 0 mm e sumiria do mapa. Além disso, entre um município com 20 internações e outro com 40, o segundo deveria ter um círculo com o dobro da área do primeiro, mas com a faixa começando em 10 ele ficaria com uma área 3 vezes maior. Começando em zero, a área fica com o dobro, como deve ser. Para o maior círculo considerei 20 mm, porque com um tamanho máximo menor os municípios com menos internações ficariam com círculos muito pequenos.</p>
-      <p>A tabela mostra o diâmetro que cada método atribui ao círculo de três municípios, usando as mesmas faixas de valores e de tamanhos. O tamanho que o QGIS calcula é sempre o diâmetro do círculo, por isso as diferenças de área entre os métodos são maiores do que os números sugerem.</p>
+
+      <figure>
+        <img src="../images/variaveis-visuais/mapa-03-quantitativo.png" alt="Mapa do Paraná com círculos escuros proporcionais ao número de internações em cada município; os maiores estão em Curitiba e Londrina.">
+        <figcaption>Mapa 3: internações por doenças do aparelho circulatório em 2025, com a área do círculo proporcional ao número de internações.</figcaption>
+      </figure>
+
+      <p>Neste mapa, o que mais chama atenção são Curitiba e Londrina, com Curitiba bem à frente. Comparando com o mapa anterior, os maiores círculos aparecem nos municípios de maior porte, como Maringá, Ponta Grossa, Cascavel e os vizinhos de Curitiba. Ou seja, os municípios com mais habitantes tendem a ter mais internações.</p>
+
+      <p>Para que essa leitura funcione, é a área do círculo que precisa ser proporcional ao número de internações. Londrina, por exemplo, tem cerca de metade das internações de Curitiba, então o círculo dela precisa ter metade da área. No QGIS, isso depende do método de escala, que é a regra que transforma o número de internações no tamanho do círculo. Ele é escolhido em Propriedades da camada → Simbologia → Tamanho, no botão de substituição especificada de dado (campo), pela opção Assistente, e há quatro opções:</p>
+
+      <ul>
+        <li><strong>Raio:</strong> o diâmetro é proporcional ao valor e exagera as diferenças.</li>
+        <li><strong>Superfície:</strong> a área é proporcional ao valor.</li>
+        <li><strong>Compensação de aparência:</strong> aumenta um pouco os círculos maiores, porque a área de círculos grandes tende a ser subestimada na leitura.</li>
+        <li><strong>Exponencial:</strong> o expoente é definido manualmente. Abaixo de 0,5 ele reduz a diferença entre os extremos, o que pode ajudar em dados muito assimétricos, mas o símbolo deixa de ser proporcional em área.</li>
+      </ul>
+
+      <p>Minha ideia inicial era usar o método Flannery, mas não encontrei esse nome entre as opções e usei o Superfície. Só depois percebi que, no QGIS em português, o Flannery aparece como Compensação de aparência, então fica a dica para quem também for procurar por ele.</p>
+      <p>Na mesma janela se definem duas faixas. A faixa de valores é a dos dados, ou seja, do menor ao maior número de internações que o QGIS vai considerar. A faixa de tamanhos é a dos círculos, ou seja, do menor ao maior diâmetro que eles podem ter no mapa. O QGIS liga uma à outra, então o maior valor recebe o maior círculo.</p>
+      <p>Na faixa de valores usei de 0 a 16.580, que é o número de internações de Curitiba, o maior dos dados. Na de tamanhos usei de 0 a 20 mm. Com um máximo menor, os municípios com menos internações ficariam com círculos muito pequenos, e com um maior, o círculo de Curitiba cobriria ainda mais os municípios vizinhos.</p>
+      <p>Comecei as duas faixas em zero para manter a proporção. Se a de valores começasse em 10, que é o menor número de internações, Santa Inês ficaria com um círculo de 0 mm e sumiria do mapa. Além disso, um município com 40 internações teria um círculo com o triplo da área de um com 20, quando deveria ter o dobro.</p>
+      <p>A tabela mostra o diâmetro do círculo de três municípios em cada método, com essas mesmas faixas. Como o círculo de Curitiba tem 20 mm em todos eles, a Compensação de aparência não aumenta o dela, e sim diminui os outros. Por isso Londrina passa de 14,2 para 13,5 mm, e a diferença entre as duas fica maior. Como os valores são o diâmetro, as diferenças de área entre os métodos são maiores do que os números sugerem.</p>
 
       <div class="tabela-valores">
         <table>
@@ -86,30 +104,16 @@
         </table>
       </div>
 
-      <ul>
-        <li><strong>Raio:</strong> o diâmetro é proporcional ao valor e exagera as diferenças.</li>
-        <li><strong>Superfície:</strong> a área é proporcional ao valor.</li>
-        <li><strong>Compensação de aparência:</strong> aumenta um pouco os círculos maiores, porque a área de círculos grandes tende a ser subestimada na leitura.</li>
-        <li><strong>Exponencial:</strong> o expoente é definido manualmente. Abaixo de 0,5 ele reduz a diferença entre os extremos, o que pode ajudar em dados muito assimétricos, mas o símbolo deixa de ser proporcional em área.</li>
-      </ul>
-
       <p>Os dados de internações são bastante assimétricos, uma vez que poucos municípios concentram a maior parte delas e a maioria tem números baixos: a mediana é de 119 internações, contra 16.580 em Curitiba. Ao aplicar o método Superfície, metade dos 399 municípios fica com círculos menores que 1,7 mm. O Exponencial com expoente abaixo de 0,5 aumentaria esses círculos, mas o mapa deixaria de mostrar a proporção real entre os municípios.</p>
       <p>Portanto, mantive a Superfície, porque ela atende ao objetivo do mapa. A Compensação de aparência também poderia ser aplicada: como a área de círculos grandes tende a ser subestimada na leitura, o círculo de Curitiba pode parecer menor em relação ao de Londrina do que realmente é.</p>
 
-      <figure>
-        <img src="../images/variaveis-visuais/mapa-03-quantitativo.png" alt="Mapa do Paraná com círculos escuros proporcionais ao número de internações em cada município; os maiores estão em Curitiba e Londrina.">
-        <figcaption>Mapa 3: internações por doenças do aparelho circulatório em 2025, com a área do círculo proporcional ao número de internações.</figcaption>
-      </figure>
-
-      <p>Neste mapa, o que mais chama atenção são Curitiba e Londrina, com Curitiba bem à frente. Comparando com o mapa anterior, os maiores círculos aparecem nos municípios de maior porte, como Maringá, Ponta Grossa, Cascavel e os vizinhos de Curitiba. Ou seja, os municípios com mais habitantes tendem a ter mais internações.</p>
-
       <h2>Resultados</h2>
-      <p>Os três mapas mostram que o símbolo precisa acompanhar o tipo de dado. No mapa das regiões, a cor diferencia as seis regiões sem sugerir que uma vale mais que a outra. No mapa de porte, os tons do claro ao escuro mostram a ordem das classes sem precisar consultar a legenda. No mapa de internações, o tamanho permite comparar quantidades.</p>
-      <p>Mas cada símbolo também tem um limite. Na cor, percebi que seis categorias já chegam perto do limite visual: com uma categoria a mais, a nova cor ficaria parecida com alguma das que já foram usadas. Usando versões mais escuras das cores, daria para chegar a cerca de 10, mas com o risco de sugerir uma ordem entre elas. No claro e escuro, dá para ver a posição de cada município, mas o valor exato se perde ao separar a população em classes. Já no tamanho, o resultado depende do método de escala escolhido.</p>
+      <p>Os três mapas mostram que o símbolo precisa acompanhar o tipo de dado, e isso fica mais claro pensando no que aconteceria se eu trocasse um pelo outro. Se usasse claro e escuro nas regiões, daria a ideia de uma ordem que não existe. Se cada classe de porte tivesse uma cor diferente, seria preciso olhar a legenda para saber qual é a maior. E, se usasse cores nas internações, a proporção entre os municípios se perderia. É o que acontece no quarto mapa da <a href="classificacao-normalizacao.html">Publicação 03</a>, em que Cornélio Procópio, com 750 internações, e Londrina, com 8.349, ficam com a mesma cor.</p>
+      <p>Os três mapas não podem ser comparados para dizer qual é o melhor, pois cada um responde a uma pergunta diferente. O das regiões mostra a qual região cada município pertence, o de porte mostra em que posição ele está, e o de internações mostra a quantidade. Por isso, antes de escolher o símbolo, é preciso saber qual pergunta o mapa vai responder e que tipo de dado responde a ela.</p>
 
       <h2>Limitações</h2>
       <p>O mapa de internações usa o número total porque o objetivo aqui era mostrar o tamanho como variável visual. Como visto na <a href="hierarquia-visual.html">Publicação 01</a>, esse número acompanha o tamanho da população, então o mapa não serve para comparar o risco entre municípios.</p>
-      <p>No mapa de porte, defini manualmente os limites das classes em 10 mil, 50 mil e 200 mil habitantes. Com outros limites, alguns municípios mudariam de classe e de tom, e o mapa poderia passar outra impressão sobre o porte dos municípios do estado. A forma de definir as classes é o tema da próxima publicação.</p>
+      <p>No mapa de porte, defini manualmente os limites das classes em 10 mil, 50 mil e 200 mil habitantes. Com outros limites, alguns municípios mudariam de classe e de tom, e o mapa poderia passar outra impressão sobre o porte dos municípios do estado. A forma de definir as classes é o tema da <a href="classificacao-normalizacao.html">Publicação 03</a>.</p>
     </div>
   </article>
 </main>
